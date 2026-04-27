@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Café Jagger</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --dark: #1A1208;
+    --gold: #C8A96E;
+    --gold-light: #E8C98A;
+    --espresso: #3D2B1F;
+    --warm-gray: #8B7E6E;
+    --accent: #D4563A;
+    --white: #FEFCF8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  html { scroll-behavior: smooth; }
+  
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(26,18,8,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,169,110,0.15);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 900; letter-spacing: 2px;
+    color: var(--gold);
+  }
+  .nav-logo span { color: var(--cream); font-weight: 400; font-style: italic; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--warm-gray); text-decoration: none;
+    font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--dark);
+    border: none; padding: 10px 24px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.8rem;
+    letter-spacing: 2px; text-transform: uppercase; font-weight: 500;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #1A1208 0%, #2C1A10 50%, #1A1208 100%);
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);
+    background-size: 30px 30px;
+  }
+  .hero-circle {
+    position: absolute; width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,169,110,0.08) 0%, transparent 70%);
+    left: 50%; top: 50%; transform: translate(-50%,-50%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{transform:translate(-50%,-50%) scale(1);} 50%{transform:translate(-50%,-50%) scale(1.1);} }
+  
+  .hero-content {
+    text-align: center; z-index: 2; padding: 120px 24px 80px;
+    animation: fadeUp 1s ease 0.2s both;
+  }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(40px);} to{opacity:1;transform:translateY(0);} }
+  
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 10vw, 8rem); font-weight: 900;
+    line-height: 0.9; color: var(--cream);
+    margin-bottom: 8px;
+  }
+  .hero-title em { color: var(--gold); font-style: italic; }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; color: var(--warm-gray); font-weight: 300;
+    letter-spacing: 3px; text-transform: uppercase; margin-bottom: 48px;
+  }
+  .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--dark);
+    border: none; padding: 16px 40px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+    letter-spacing: 2px; text-transform: uppercase; font-weight: 500;
+    transition: all 0.3s; text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,169,110,0.3); }
+  .btn-secondary {
+    background: transparent; color: var(--cream);
+    border: 1px solid rgba(200,169,110,0.4); padding: 16px 40px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+    letter-spacing: 2px; text-transform: uppercase; font-weight: 500;
+    transition: all 0.3s; text-decoration: none; display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+  
+  .hero-info {
+    margin-top: 60px; display: flex; gap: 48px; justify-content: center;
+    flex-wrap: wrap;
+  }
+  .hero-info-item { text-align: center; }
+  .hero-info-label { font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase; color: var(--warm-gray); }
+  .hero-info-value { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--gold); margin-top: 4px; }
+
+  /* DIVIDER */
+  .divider {
+    display: flex; align-items: center; gap: 16px;
+    padding: 0 48px; margin: 0 auto; max-width: 1200px;
+  }
+  .divider-line { flex: 1; height: 1px; background: rgba(200,169,110,0.2); }
+  .divider-icon { color: var(--gold); font-size: 1.2rem; }
+
+  /* SECTIONS */
+  section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
+
+  .section-eyebrow {
+    font-size: 0.65rem; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; color: var(--cream);
+    line-height: 1.1; margin-bottom: 16px;
+  }
+  .section-title em { color: var(--gold); font-style: italic; }
+  .section-desc { color: var(--warm-gray); font-size: 1rem; line-height: 1.7; max-width: 480px; }
+
+  /* PLATO DEL DIA */
+  .featured-section {
+    max-width: 100%; padding: 100px 48px;
+    background: linear-gradient(135deg, #2C1A10 0%, #1A1208 100%);
+    border-top: 1px solid rgba(200,169,110,0.1);
+    border-bottom: 1px solid rgba(200,169,110,0.1);
+  }
+  .featured-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .featured-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: var(--white);
+    padding: 6px 16px; font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 20px; font-weight: 500;
+  }
+  .featured-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 900; color: var(--cream);
+    line-height: 1.1; margin-bottom: 16px;
+  }
+  .featured-desc { color: var(--warm-gray); line-height: 1.8; font-size: 0.95rem; margin-bottom: 24px; }
+  .featured-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; color: var(--gold); font-weight: 600; margin-bottom: 32px;
+  }
+  .featured-price span { font-size: 1rem; color: var(--warm-gray); margin-left: 8px; font-weight: 300; }
+  .featured-visual {
+    position: relative;
+    background: linear-gradient(135deg, #3D2B1F, #2C1A10);
+    border: 1px solid rgba(200,169,110,0.2);
+    padding: 48px; text-align: center; border-radius: 2px;
+    overflow: hidden;
+  }
+  .featured-visual::before {
+    content: ''; position: absolute; top: -50%; right: -50%;
+    width: 100%; height: 100%; border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,169,110,0.1) 0%, transparent 70%);
+  }
+  .featured-emoji { font-size: 6rem; display: block; margin-bottom: 16px; line-height: 1; }
+  .featured-visual-title {
+    font-family: 'Playfair Display', serif; font-size: 1.1rem;
+    color: var(--cream); font-style: italic;
+  }
+
+  /* MENÚ */
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2px; margin-top: 60px; }
+  .menu-category { background: rgba(255,255,255,0.02); padding: 40px 32px; border: 1px solid rgba(200,169,110,0.08); transition: all 0.3s; }
+  .menu-category:hover { border-color: rgba(200,169,110,0.25); background: rgba(200,169,110,0.03); }
+  .menu-cat-icon { font-size: 2rem; margin-bottom: 16px; }
+  .menu-cat-title {
+    font-family: 'Playfair Display', serif; font-size: 1.3rem;
+    color: var(--gold); margin-bottom: 20px; font-weight: 700;
+  }
+  .menu-item { padding: 12px 0; border-bottom: 1px solid rgba(200,169,110,0.08); }
+  .menu-item:last-child { border-bottom: none; }
+  .menu-item-name { font-size: 0.85rem; color: var(--cream); margin-bottom: 4px; }
+  .menu-item-desc { font-size: 0.75rem; color: var(--warm-gray); line-height: 1.5; margin-bottom: 6px; }
+  .menu-item-price { font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; color: var(--gold); font-weight: 500; }
+
+  /* RESERVAS */
+  .reserva-section { max-width: 100%; background: var(--espresso); padding: 100px 48px; }
+  .reserva-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+  
+  .form-group { margin-bottom: 20px; }
+  .form-label { display: block; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--warm-gray); margin-bottom: 8px; }
+  .form-input, .form-select, .form-textarea {
+    width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(200,169,110,0.2);
+    color: var(--cream); padding: 14px 16px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    outline: none; transition: border-color 0.3s; border-radius: 0;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--gold); }
+  .form-select option { background: var(--espresso); }
+  .form-textarea { resize: vertical; min-height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .submit-btn {
+    width: 100%; background: var(--gold); color: var(--dark);
+    border: none; padding: 18px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+    letter-spacing: 2px; text-transform: uppercase; font-weight: 500;
+    transition: all 0.3s; margin-top: 8px;
+  }
+  .submit-btn:hover { background: var(--gold-light); }
+
+  .reserva-info { padding-top: 16px; }
+  .info-card {
+    border: 1px solid rgba(200,169,110,0.15); padding: 28px;
+    margin-bottom: 16px; transition: border-color 0.3s;
+  }
+  .info-card:hover { border-color: rgba(200,169,110,0.35); }
+  .info-card-icon { font-size: 1.5rem; margin-bottom: 8px; }
+  .info-card-title { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .info-card-text { color: var(--warm-gray); font-size: 0.9rem; line-height: 1.6; }
+  .info-card-link { color: var(--gold); text-decoration: none; font-size: 0.9rem; }
+  .info-card-link:hover { color: var(--gold-light); }
+
+  /* REGISTRO */
+  .registro-section { max-width: 100%; background: linear-gradient(135deg, #1A1208, #2C1A10, #1A1208); padding: 100px 48px; }
+  .registro-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+  .registro-perks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 48px 0; }
+  .perk { text-align: center; }
+  .perk-icon { font-size: 1.8rem; margin-bottom: 8px; }
+  .perk-text { font-size: 0.75rem; color: var(--warm-gray); letter-spacing: 1px; line-height: 1.5; }
+  .registro-form { display: flex; gap: 0; max-width: 480px; margin: 0 auto; }
+  .registro-input {
+    flex: 1; background: rgba(255,255,255,0.06); border: 1px solid rgba(200,169,110,0.25);
+    border-right: none; color: var(--cream); padding: 16px 20px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; outline: none;
+  }
+  .registro-input:focus { border-color: var(--gold); }
+  .registro-btn {
+    background: var(--gold); color: var(--dark); border: none; padding: 16px 24px;
+    cursor: pointer; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 500; font-family: 'DM Sans', sans-serif; white-space: nowrap;
+    transition: background 0.3s;
+  }
+  .registro-btn:hover { background: var(--gold-light); }
+  .registro-note { font-size: 0.7rem; color: var(--warm-gray); margin-top: 16px; }
+
+  /* CONTACTO */
+  .contacto-section { max-width: 100%; background: var(--dark); padding: 60px 48px; border-top: 1px solid rgba(200,169,110,0.1); }
+  .contacto-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 40px; flex-wrap: wrap; }
+  .contacto-logo { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--gold); }
+  .contacto-logo span { color: var(--cream); font-style: italic; font-weight: 400; }
+  .contacto-links { display: flex; gap: 24px; flex-wrap: wrap; }
+  .wsp-btn {
+    display: flex; align-items: center; gap: 10px;
+    background: #25D366; color: #fff; text-decoration: none;
+    padding: 14px 28px; font-size: 0.85rem; letter-spacing: 1px;
+    font-weight: 500; transition: all 0.3s;
+  }
+  .wsp-btn:hover { background: #1ebe57; transform: translateY(-2px); }
+  .insta-btn {
+    display: flex; align-items: center; gap: 10px;
+    background: transparent; color: var(--cream); text-decoration: none;
+    border: 1px solid rgba(200,169,110,0.3); padding: 14px 28px;
+    font-size: 0.85rem; transition: all 0.3s;
+  }
+  .insta-btn:hover { border-color: var(--gold); color: var(--gold); }
+  
+  /* FOOTER */
+  footer {
+    background: #0F0A04; padding: 32px 48px;
+    text-align: center; border-top: 1px solid rgba(200,169,110,0.08);
+  }
+  footer p { color: var(--warm-gray); font-size: 0.75rem; letter-spacing: 1px; }
+  footer strong { color: var(--gold); }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 200;
+    display: none; align-items: center; justify-content: center; padding: 24px;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: var(--espresso); border: 1px solid rgba(200,169,110,0.25);
+    padding: 48px; max-width: 480px; width: 100%; position: relative;
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp { from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);} }
+  .modal-close {
+    position: absolute; top: 16px; right: 20px; background: none; border: none;
+    color: var(--warm-gray); font-size: 1.5rem; cursor: pointer; transition: color 0.3s;
+  }
+  .modal-close:hover { color: var(--gold); }
+  .modal-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--cream); margin-bottom: 8px; }
+  .modal-sub { color: var(--warm-gray); font-size: 0.85rem; margin-bottom: 32px; }
+  .success-msg { display: none; text-align: center; padding: 24px 0; }
+  .success-icon { font-size: 3rem; margin-bottom: 16px; }
+  .success-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); margin-bottom: 8px; }
+  .success-text { color: var(--warm-gray); font-size: 0.9rem; }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 32px; right: 32px; z-index: 300;
+    background: var(--espresso); border: 1px solid var(--gold);
+    padding: 16px 24px; display: none; align-items: center; gap: 12px;
+    animation: toastIn 0.3s ease;
+  }
+  .toast.active { display: flex; }
+  @keyframes toastIn { from{opacity:0;transform:translateX(20px);} to{opacity:1;transform:translateX(0);} }
+  .toast-icon { font-size: 1.2rem; }
+  .toast-text { font-size: 0.85rem; color: var(--cream); }
+
+  @media(max-width:768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 60px 24px; }
+    .featured-inner, .reserva-inner { grid-template-columns: 1fr; gap: 40px; }
+    .registro-perks { grid-template-columns: 1fr; }
+    .registro-form { flex-direction: column; }
+    .registro-input { border-right: 1px solid rgba(200,169,110,0.25); border-bottom: none; }
+    .contacto-inner { flex-direction: column; text-align: center; }
+    .form-row { grid-template-columns: 1fr; }
+    .featured-section, .reserva-section, .registro-section, .contacto-section { padding: 60px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Café <span>Jagger</span></div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#reserva">Reservas</a></li>
+    <li><a href="#club">Club</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('reserva').scrollIntoView({behavior:'smooth'})">Reservar Mesa</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">★ San Pedro, Buenos Aires ★</p>
+    <h1 class="hero-title">Café<br><em>Jagger</em></h1>
+    <p class="hero-subtitle">Sabores que inspiran cada momento</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">Ver Carta</a>
+      <a href="#reserva" class="btn-secondary">Hacer Reserva</a>
+    </div>
+    <div class="hero-info">
+      <div class="hero-info-item">
+        <div class="hero-info-label">Horario</div>
+        <div class="hero-info-value">Abierto hasta 12:30 AM</div>
+      </div>
+      <div class="hero-info-item">
+        <div class="hero-info-label">Ubicación</div>
+        <div class="hero-info-value">Pellegrini & Las Heras</div>
+      </div>
+      <div class="hero-info-item">
+        <div class="hero-info-label">Calificación</div>
+        <div class="hero-info-value">★ 4.3 · 3,941 reseñas</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PLATO DEL DIA -->
+<div class="featured-section" id="especial">
+  <div class="featured-inner">
+    <div>
+      <div class="featured-badge">🌟 Plato del Día</div>
+      <h2 class="featured-title">Pechuga de Pollo Rellena</h2>
+      <p class="featured-desc">Pechuga de pollo rellena con provolone y acelga, sobre un colchón de verdura asada y suflé de papas dorado. Una propuesta del chef que combina lo clásico con lo inesperado.</p>
+      <div class="featured-price">$22.000 <span>por persona</span></div>
+      <a href="https://wa.me/5493329452800?text=Hola!%20Quiero%20pedir%20el%20plato%20del%20día%20-%20Pechuga%20Rellena" class="btn-primary" target="_blank">🤙 Pedir por WhatsApp</a>
+    </div>
+    <div class="featured-visual">
+      <span class="featured-emoji">🍗</span>
+      <div class="featured-visual-title">Sugerencia del Chef</div>
+    </div>
+  </div>
+</div>
+
+<!-- MENÚ -->
+<section id="menu">
+  <p class="section-eyebrow">Nuestra Propuesta</p>
+  <h2 class="section-title">La <em>Carta</em></h2>
+  <p class="section-desc">Desde tablas para compartir hasta platos principales y ensaladas frescas. Algo para cada momento.</p>
+  
+  <div class="menu-grid">
+    <div class="menu-category">
+      <div class="menu-cat-icon">🥘</div>
+      <div class="menu-cat-title">Picadas & Tablas</div>
+      <div class="menu-item">
+        <div class="menu-item-name">Picada Caliente</div>
+        <div class="menu-item-desc">Sorrentinos jyj fritos, salchichas, patitas de pollo, milanesas y empanadas</div>
+        <div class="menu-item-price">$17.000</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-name">Tabla Clásica (4 personas)</div>
+        <div class="menu-item-desc">Jamón crudo y cocido, panceta, longaniza, queso tybo, aceitunas</div>
+        <div class="menu-item-price">$12.500</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-name">Tabla Jagger (6 personas)</div>
+        <div class="menu-item-desc">Todo lo de la clásica + bondiola, escabeche y conservas de la casa</div>
+        <div class="menu-item-price">$16.500</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-name">Tabla de Mariscos</div>
+        <div class="menu-item-desc">Rabas, cornalitos, formitas de merluza, papas fritas, langostinos</div>
+        <div class="menu-item-price">$27.500</div>
+      </div>
+    </div>
+
+    <div class="menu-category">
+      <div class="menu-cat-icon">🥗</div>
+      <div class="menu-cat-title">Ensaladas</div>
+      <div class="menu-item">
+        <div class="menu-item-name">Ensalada Caesar</div>
+        <div class="menu-item-desc">Hojas verdes y moradas, vinagreta, parmesano, crutones y pollo</div>
+        <div class="menu-item-price">$7.500</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-name">Caesar de Langostinos</div>
+        <div class="menu-item-desc">Caesar clásica con langostinos frescos</div>
+        <div class="menu-item-price">$9.000</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-name">De la Huerta</div>
+        <div class="menu-item-desc">Tomate, zanahoria, huevo, jamón crudo y queso</div>
+        <div class="menu-item-price">$7.500</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-name">Ensalada de Mariscos</div>
+        <div class="menu-item-desc">Mariscos, hojas verdes, ajo, aceitunas, cherry y apio</div>
+        <div class="menu-item-price">$11.000</div>
+      </div>
+    </div>
+
+    <div class="menu-category">
+      <div class="menu-cat-icon">🍳</div>
+      <div class="menu-cat-title">Desayunos & Meriendas</div>
+      <div class="menu-item">
+        <div class="menu-item-name">Desayuno Completo</div>
+        <div class="menu-item-desc">Tostadas, mermeladas, queso crema, fruta de estación, café o té</div>
+        <div class="menu-item-price">$8.500</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-name">Medialunas con Café</div>
+        <div class="menu-item-desc">3 medialunas frescas + café a elección</div>
+        <div class="menu-item-price">$4.200</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-name">Tostado Completo</div>
+        <div class="menu-item-desc">Jamón y queso, acompañado de jugo de naranja</div>
+        <div class="menu-item-price">$5.800</div>
+      </div>
+    </div>
+
+    <div class="menu-category">
+      <div class="menu-cat-icon">🍔</div>
+      <div class="menu-cat-title">Platos Principales</div>
+      <div class="menu-item">
+        <div class="menu-item-name">Pechuga Rellena ⭐</div>
+        <div class="menu-item-desc">Con provolone y acelga, colchón de verdura, suflé de papas</div>
+        <div class="menu-item-price">$22.000</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-name">Hamburguesas Jagger</div>
+        <div class="menu-item-desc">Carne 200g, cheddar, panceta, lechuga, tomate, papas fritas</div>
+        <div class="menu-item-price">$12.000</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-name">Pastas del Día</div>
+        <div class="menu-item-desc">Consultar con el mozo la propuesta del día</div>
+        <div class="menu-item-price">Desde $9.500</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVAS -->
+<div class="reserva-section" id="reserva">
+  <div class="reserva-inner">
+    <div>
+      <p class="section-eyebrow">Reservá tu lugar</p>
+      <h2 class="section-title">Tu <em>Mesa</em><br>te espera</h2>
+      <p class="section-desc" style="margin-bottom:40px;">Completá el formulario y te confirmamos por WhatsApp. Para eventos o grupos grandes, comunicate directamente.</p>
+
+      <div id="reserva-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Nombre</label>
+            <input class="form-input" type="text" id="res-nombre" placeholder="Tu nombre">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Teléfono / WhatsApp</label>
+            <input class="form-input" type="tel" id="res-tel" placeholder="+54 9 ...">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Fecha</label>
+            <input class="form-input" type="date" id="res-fecha">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Hora</label>
+            <select class="form-select" id="res-hora">
+              <option value="">Seleccionar</option>
+              <option>12:00</option><option>12:30</option><option>13:00</option>
+              <option>13:30</option><option>20:00</option><option>20:30</option>
+              <option>21:00</option><option>21:30</option><option>22:00</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Cantidad de personas</label>
+          <select class="form-select" id="res-personas">
+            <option value="">Seleccionar</option>
+            <option>1 persona</option><option>2 personas</option><option>3 personas</option>
+            <option>4 personas</option><option>5 personas</option><option>6+ personas</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Alguna aclaración</label>
+          <textarea class="form-textarea" id="res-nota" placeholder="Cumpleaños, alergias, preferencias..."></textarea>
+        </div>
+        <button class="submit-btn" onclick="enviarReserva()">📅 Confirmar por WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="reserva-info">
+      <p class="section-eyebrow" style="margin-bottom:32px;">Información</p>
+      <div class="info-card">
+        <div class="info-card-icon">📍</div>
+        <div class="info-card-title">Dirección</div>
+        <div class="info-card-text">Carlos Pellegrini esq. Las Heras<br>San Pedro, Buenos Aires</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🕐</div>
+        <div class="info-card-title">Horarios</div>
+        <div class="info-card-text">Lun a Dom: 8:00 AM – 12:30 AM<br>Menú ejecutivo: mediodía<br>Sugerencias del chef: noche</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">💬</div>
+        <div class="info-card-title">WhatsApp Directo</div>
+        <div class="info-card-text" style="margin-bottom:12px;">Para consultas rápidas o reservas de último momento</div>
+        <a href="https://wa.me/5493329452800" target="_blank" class="info-card-link">→ 03329 45-2800</a>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">💳</div>
+        <div class="info-card-title">Precio promedio</div>
+        <div class="info-card-text">$20.000 – $30.000 por persona<br>Aceptamos efectivo y tarjetas</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLUB JAGGER -->
+<div class="registro-section" id="club">
+  <div class="registro-inner">
+    <p class="section-eyebrow">Beneficios exclusivos</p>
+    <h2 class="section-title" style="text-align:center;">Sumate al<br><em>Club Jagger</em></h2>
+    <p style="color:var(--warm-gray);text-align:center;line-height:1.7;margin-top:16px;">Registrate y sé el primero en enterarte de promociones, eventos y descuentos especiales para miembros.</p>
+    
+    <div class="registro-perks">
+      <div class="perk">
+        <div class="perk-icon">🎁</div>
+        <div class="perk-text">Descuentos exclusivos en platos seleccionados</div>
+      </div>
+      <div class="perk">
+        <div class="perk-icon">⚡</div>
+        <div class="perk-text">Acceso anticipado a sugerencias del chef</div>
+      </div>
+      <div class="perk">
+        <div class="perk-icon">🎂</div>
+        <div class="perk-text">Sorpresa especial en tu cumpleaños</div>
+      </div>
+    </div>
+
+    <div style="max-width:480px;margin:0 auto;">
+      <div class="form-group">
+        <label class="form-label" style="text-align:left;display:block;">Nombre completo</label>
+        <input class="form-input" type="text" id="club-nombre" placeholder="Tu nombre" style="margin-bottom:12px;">
+      </div>
+      <div class="registro-form">
+        <input class="registro-input" type="email" id="club-email" placeholder="tu@email.com">
+        <button class="registro-btn" onclick="registrarClub()">Unirme →</button>
+      </div>
+    </div>
+    <p class="registro-note">Sin spam. Podés darte de baja cuando quieras. 🤝</p>
+  </div>
+</div>
+
+<!-- CONTACTO -->
+<div class="contacto-section" id="contacto">
+  <div class="contacto-inner">
+    <div class="contacto-logo">Café <span>Jagger</span></div>
+    <div style="color:var(--warm-gray);font-size:0.85rem;line-height:1.8;">
+      📍 Pellegrini & Las Heras, San Pedro<br>
+      📞 03329 45-2800<br>
+      🌐 menu.fu.do/jagger
+    </div>
+    <div class="contacto-links">
+      <a href="https://wa.me/5493329452800?text=Hola%20Café%20Jagger!%20Quiero%20consultar..." target="_blank" class="wsp-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <a href="https://instagram.com/cafejagger" target="_blank" class="insta-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Instagram
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 <strong>Café Jagger</strong> · San Pedro, Buenos Aires · Todos los derechos reservados</p>
+</footer>
+
+<!-- MODAL ÉXITO -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="cerrarModal()">×</button>
+    <div id="modal-content">
+      <div class="success-icon">✅</div>
+      <div class="modal-title" id="modal-title">¡Listo!</div>
+      <p class="modal-sub" id="modal-sub">Te redirigimos a WhatsApp para confirmar tu reserva.</p>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">🎉</span>
+  <span class="toast-text" id="toast-text">¡Bienvenido al Club Jagger!</span>
+</div>
+
+<script>
+function enviarReserva() {
+  const nombre = document.getElementById('res-nombre').value.trim();
+  const tel = document.getElementById('res-tel').value.trim();
+  const fecha = document.getElementById('res-fecha').value;
+  const hora = document.getElementById('res-hora').value;
+  const personas = document.getElementById('res-personas').value;
+  const nota = document.getElementById('res-nota').value.trim();
+
+  if (!nombre || !fecha || !hora || !personas) {
+    showToast('⚠️ Por favor completá todos los campos obligatorios');
+    return;
+  }
+
+  const msg = `Hola Café Jagger! 🍽️ Quiero hacer una reserva:\n\n👤 Nombre: ${nombre}\n📅 Fecha: ${fecha}\n🕐 Hora: ${hora}\n👥 Personas: ${personas}${nota ? '\n📝 Nota: ' + nota : ''}${tel ? '\n📞 Mi tel: ' + tel : ''}\n\n¡Gracias!`;
+  const url = `https://wa.me/5493329452800?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+  
+  document.getElementById('modal-title').textContent = '¡Reserva enviada!';
+  document.getElementById('modal-sub').textContent = 'Te abrimos WhatsApp para confirmar con el equipo de Café Jagger. ¡Nos vemos pronto!';
+  document.getElementById('modal').classList.add('active');
+}
+
+function registrarClub() {
+  const nombre = document.getElementById('club-nombre').value.trim();
+  const email = document.getElementById('club-email').value.trim();
+  if (!nombre || !email || !email.includes('@')) {
+    showToast('⚠️ Ingresá tu nombre y email para unirte');
+    return;
+  }
+  // Envía por WhatsApp al dueño
+  const msg = `Nuevo miembro Club Jagger:\n👤 ${nombre}\n📧 ${email}`;
+  window.open(`https://wa.me/5493329452800?text=${encodeURIComponent(msg)}`, '_blank');
+  showToast('🎉 ¡Bienvenido/a al Club Jagger! Te contactaremos pronto.');
+  document.getElementById('club-nombre').value = '';
+  document.getElementById('club-email').value = '';
+}
+
+function cerrarModal() {
+  document.getElementById('modal').classList.remove('active');
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-text').textContent = msg;
+  toast.classList.add('active');
+  setTimeout(() => toast.classList.remove('active'), 3500);
+}
+
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target === this) cerrarModal();
+});
+</script>
+</body>
+</html>
